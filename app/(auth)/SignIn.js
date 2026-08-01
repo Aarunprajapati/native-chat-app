@@ -17,6 +17,7 @@ import { Octicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import loginImage from "../../assets/images/login.png";
+import CustomKeyboardView from "../../components/CustomKeyboardView";
 import Loading from "../../components/Loading";
 
 export default function SignIn() {
@@ -39,7 +40,7 @@ export default function SignIn() {
     router.push("/SignUp");
   };
   return (
-    <View className="flex-1">
+    <CustomKeyboardView>
       <StatusBar style="dark" />
       <View
         style={{ paddingTop: hp(2), paddingHorizontal: wp(5) }}
@@ -133,6 +134,6 @@ export default function SignIn() {
           </View>
         </View>
       </View>
-    </View>
+    </CustomKeyboardView>
   );
 }

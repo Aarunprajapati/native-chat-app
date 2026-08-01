@@ -17,6 +17,7 @@ import { Octicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import loginImage from "../../assets/images/login.png";
+import CustomKeyboardView from "../../components/CustomKeyboardView";
 import Loading from "../../components/Loading";
 
 export default function SignUp() {
@@ -46,7 +47,7 @@ export default function SignUp() {
     router.push("/SignIn");
   };
   return (
-    <View className="flex-1">
+    <CustomKeyboardView>
       <StatusBar style="dark" />
       <View
         style={{ paddingTop: hp(2), paddingHorizontal: wp(5) }}
@@ -73,18 +74,6 @@ export default function SignUp() {
               style={{ height: hp(7) }}
               className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
             >
-              <Octicons name="mail" size={hp(2.7)} color="gray" />
-              <TextInput
-                placeholder="Email address"
-                style={{ fontSize: hp(2) }}
-                className="flex-1 font-medium text-neutral-900"
-                placeholderTextColor={"gray"}
-              />
-            </View>
-            <View
-              style={{ height: hp(7) }}
-              className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
-            >
               <Octicons name="person" size={hp(2.7)} color="gray" />
               <TextInput
                 placeholder="Username"
@@ -97,6 +86,33 @@ export default function SignUp() {
               style={{ height: hp(7) }}
               className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
             >
+              <Octicons name="mail" size={hp(2.7)} color="gray" />
+              <TextInput
+                placeholder="Email address"
+                style={{ fontSize: hp(2) }}
+                className="flex-1 font-medium text-neutral-900"
+                placeholderTextColor={"gray"}
+              />
+            </View>
+
+            <View
+              style={{ height: hp(7) }}
+              className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
+            >
+              <Octicons name="lock" size={hp(2.7)} color="gray" />
+              <TextInput
+                placeholder="Password"
+                style={{ fontSize: hp(2) }}
+                className="flex-1 font-medium text-neutral-900"
+                placeholderTextColor={"gray"}
+                secureTextEntry
+              />
+            </View>
+
+            <View
+              style={{ height: hp(7) }}
+              className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
+            >
               <Octicons name="link" size={hp(2.7)} color="gray" />
               <TextInput
                 placeholder="Profile URL"
@@ -104,27 +120,6 @@ export default function SignUp() {
                 className="flex-1 font-medium text-neutral-900"
                 placeholderTextColor={"gray"}
               />
-            </View>
-            <View className="gap-3">
-              <View
-                style={{ height: hp(7) }}
-                className="flex-row gap-4 px-4 bg-neutral-100 items-center rounded-xl"
-              >
-                <Octicons name="lock" size={hp(2.7)} color="gray" />
-                <TextInput
-                  placeholder="Password"
-                  style={{ fontSize: hp(2) }}
-                  className="flex-1 font-medium text-neutral-900"
-                  placeholderTextColor={"gray"}
-                  secureTextEntry
-                />
-              </View>
-              <Text
-                style={{ fontSize: hp(1.8) }}
-                className="text-right text-neutral-500 font-semibold"
-              >
-                Forgot Password?
-              </Text>
             </View>
 
             {/* Submit Button */}
@@ -165,6 +160,6 @@ export default function SignUp() {
           </View>
         </View>
       </View>
-    </View>
+    </CustomKeyboardView>
   );
 }
