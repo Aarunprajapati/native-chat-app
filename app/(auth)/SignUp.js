@@ -19,9 +19,11 @@ import { useRef, useState } from "react";
 import loginImage from "../../assets/images/login.png";
 import CustomKeyboardView from "../../components/CustomKeyboardView";
 import Loading from "../../components/Loading";
+import { useAuth } from "../../context/AuthContext";
 
 export default function SignUp() {
   const router = useRouter();
+  const { register } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const emailRef = useRef("");
@@ -29,7 +31,7 @@ export default function SignUp() {
   const usernameRef = useRef("");
   const profileUrlRef = useRef("");
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     if (
       !emailRef.current ||
       !passwordRef.current ||
@@ -40,7 +42,21 @@ export default function SignUp() {
       return;
     }
 
-    // login Process
+    setLoading(true);
+
+    const response = await register(
+      emailRef.current,
+      passwordRef.current,
+      usernameRef.current,
+      profileUrlRef.current,
+    );
+
+    setLoading(false);
+    console.log("Sign Up Response:", response);
+
+    if (!response.success) {
+      Alert.alert("Sign Up Error", response.msg);
+    }
   };
 
   const handleSignInNavigation = () => {
@@ -76,6 +92,7 @@ export default function SignUp() {
             >
               <Octicons name="person" size={hp(2.7)} color="gray" />
               <TextInput
+                onChangeText={(value) => (usernameRef.current = value)}
                 placeholder="Username"
                 style={{ fontSize: hp(2) }}
                 className="flex-1 font-medium text-neutral-900"
@@ -88,6 +105,7 @@ export default function SignUp() {
             >
               <Octicons name="mail" size={hp(2.7)} color="gray" />
               <TextInput
+                onChangeText={(value) => (emailRef.current = value)}
                 placeholder="Email address"
                 style={{ fontSize: hp(2) }}
                 className="flex-1 font-medium text-neutral-900"
@@ -101,6 +119,7 @@ export default function SignUp() {
             >
               <Octicons name="lock" size={hp(2.7)} color="gray" />
               <TextInput
+                onChangeText={(value) => (passwordRef.current = value)}
                 placeholder="Password"
                 style={{ fontSize: hp(2) }}
                 className="flex-1 font-medium text-neutral-900"
@@ -115,6 +134,7 @@ export default function SignUp() {
             >
               <Octicons name="link" size={hp(2.7)} color="gray" />
               <TextInput
+                onChangeText={(value) => (profileUrlRef.current = value)}
                 placeholder="Profile URL"
                 style={{ fontSize: hp(2) }}
                 className="flex-1 font-medium text-neutral-900"

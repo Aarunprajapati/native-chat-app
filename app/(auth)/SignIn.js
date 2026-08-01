@@ -1,16 +1,16 @@
 import { StatusBar } from "expo-status-bar";
 import {
-    Alert,
-    Image,
-    Pressable,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  Pressable,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
 } from "react-native-responsive-screen";
 
 import { Octicons } from "@expo/vector-icons";
@@ -19,21 +19,30 @@ import { useRef, useState } from "react";
 import loginImage from "../../assets/images/login.png";
 import CustomKeyboardView from "../../components/CustomKeyboardView";
 import Loading from "../../components/Loading";
+import { useAuth } from "../../context/AuthContext";
 
 export default function SignIn() {
   const router = useRouter();
+  const { login } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const emailRef = useRef("");
   const passwordRef = useRef("");
 
-  const handleSignIn = () => {
+  const handleSignIn = async () => {
     if (!emailRef.current || !passwordRef.current) {
       Alert.alert("Sign In", "Please fill in all fields");
       return;
     }
 
-    // login Process
+    setLoading(true);
+    const response = await login(emailRef.current, passwordRef.current);
+    setLoading(false);
+
+    console.log("Sign In Response:", response);
+    if (!response.success) {
+      Alert.alert("Sign In Error", response.msg);
+    }
   };
 
   const handleSignUpNavigation = () => {
@@ -69,6 +78,7 @@ export default function SignIn() {
             >
               <Octicons name="mail" size={hp(2.7)} color="gray" />
               <TextInput
+                onChangeText={(value) => (emailRef.current = value)}
                 placeholder="Email address"
                 style={{ fontSize: hp(2) }}
                 className="flex-1 font-medium text-neutral-900"
@@ -82,6 +92,7 @@ export default function SignIn() {
               >
                 <Octicons name="lock" size={hp(2.7)} color="gray" />
                 <TextInput
+                  onChangeText={(value) => (passwordRef.current = value)}
                   placeholder="Password"
                   style={{ fontSize: hp(2) }}
                   className="flex-1 font-medium text-neutral-900"

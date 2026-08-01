@@ -7,6 +7,7 @@ const MainLayout = () => {
   const { isAuthenticated } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+  console.log(isAuthenticated);
 
   useEffect(() => {
     if (isAuthenticated === undefined) return;
