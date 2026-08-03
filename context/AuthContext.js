@@ -4,7 +4,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
 import { auth, db } from "../firebaseConfig";
 
@@ -16,11 +16,18 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     // Check if the user is authenticated on app load
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        console.log(user);
         setIsAuthenticated(true);
-        setUser(user);
+
+        const docRef = doc(db, "users", user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          setUser({ ...user, ...docSnap.data() });
+        } else {
+          setUser(user);
+        }
       } else {
         setIsAuthenticated(false);
         setUser(null);
@@ -68,7 +75,6 @@ export const AuthContextProvider = ({ children }) => {
         email,
         password,
       );
-      console.log("User registered successfully:", response.user);
 
       await setDoc(doc(db, "users", response?.user?.uid), {
         username,
