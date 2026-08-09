@@ -1,7 +1,10 @@
 import { Slot, useRouter, useSegments } from "expo-router";
+import { KeyboardProvider } from "react-native-keyboard-controller";
+
 import { useEffect } from "react";
 import { MenuProvider } from "react-native-popup-menu";
 import { AuthContextProvider, useAuth } from "../context/AuthContext";
+import { UserContextProvider } from "../context/UserContext";
 import "../global.css";
 
 const MainLayout = () => {
@@ -28,10 +31,14 @@ const MainLayout = () => {
 
 export default function RootLayout() {
   return (
-    <MenuProvider>
-      <AuthContextProvider>
-        <MainLayout />
-      </AuthContextProvider>
-    </MenuProvider>
+    <KeyboardProvider>
+      <MenuProvider>
+        <AuthContextProvider>
+          <UserContextProvider>
+            <MainLayout />
+          </UserContextProvider>
+        </AuthContextProvider>
+      </MenuProvider>
+    </KeyboardProvider>
   );
 }

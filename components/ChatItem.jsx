@@ -8,7 +8,7 @@ export default function ChatItem({ item, noBorder }) {
   const router = useRouter();
 
   const openChatRoom = () => {
-    router.push({ pathname: "/ChatRoom", params: { userId: item.userId } });
+    router.push({ pathname: "/ChatRoom", params: item });
   };
 
   return (
@@ -27,7 +27,7 @@ export default function ChatItem({ item, noBorder }) {
       <View className="flex-1 gap-1">
         <View className="flex-row justify-between">
           <Text
-            style={{ fontSize: hp(1.8) }}
+            style={{ fontSize: hp(2) }}
             className="font-semibold text-neutral-800"
           >
             {item?.username}

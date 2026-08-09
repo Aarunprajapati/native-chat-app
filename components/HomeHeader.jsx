@@ -3,10 +3,10 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import {
-    Menu,
-    MenuOption,
-    MenuOptions,
-    MenuTrigger,
+  Menu,
+  MenuOption,
+  MenuOptions,
+  MenuTrigger,
 } from "react-native-popup-menu";
 import { heightPercentageToDP as hp } from "react-native-responsive-screen";
 import { blurhash } from "../common/common";
@@ -41,9 +41,9 @@ export default function HomeHeader() {
   return (
     <View
       style={{ paddingTop: hp(6) }}
-      className="flex-row justify-between items-center px-5 pb-4 bg-white shadow-sm"
+      className="flex-row justify-between items-center px-5 pb-4 bg-blue-500 shadow-sm rounded-b-3xl"
     >
-      <Text style={{ fontSize: hp(3) }} className="font-bold text-neutral-800">
+      <Text style={{ fontSize: hp(3) }} className="font-bold text-white">
         Chats
       </Text>
 

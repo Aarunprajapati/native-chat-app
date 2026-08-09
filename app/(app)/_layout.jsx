@@ -2,11 +2,11 @@ import { Stack } from "expo-router";
 
 const AppLayout = () => {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, headerTitleAlign: "center" }}>
       <Stack.Screen name="Home" />
       <Stack.Screen
-        name="Profile"
-        options={{ headerShown: true, title: "Profile" }}
+        name="ChatRoom"
+        options={{ headerShown: true, title: "ChatRoom" }}
       />
     </Stack>
   );

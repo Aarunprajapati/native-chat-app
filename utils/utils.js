@@ -1,0 +1,14 @@
+export const formatTime = (date) => {
+  if (!date) return "";
+
+  let hours = date.getHours();
+  const minutes = date.getMinutes();
+  const ampm = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12;
+  hours = hours === 0 ? 12 : hours; // 0 -> 12 for midnight/noon
+
+  const formattedMinutes = minutes.toString().padStart(2, "0");
+
+  return `${hours}:${formattedMinutes} ${ampm}`;
+};
